@@ -1,0 +1,47 @@
+[project]
+name = "agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    # ── Internal ────────────────────────────────────────────────────────────
+    "shared",                           # local workspace package
+
+    # ── Web framework ────────────────────────────────────────────────────────
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sse-starlette>=2.1",               # Server-Sent Events support for FastAPI
+
+    # ── LangChain / LangGraph ────────────────────────────────────────────────
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "langchain-groq>=0.2",              # Groq provider (dev/free)
+    "langchain-anthropic>=0.3",         # Anthropic provider (prod) — pre-installed, zero-cost until used
+
+    # ── Config ───────────────────────────────────────────────────────────────
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",           # reads .env → typed settings object
+
+    # ── Redis (async) ────────────────────────────────────────────────────────
+    "redis[asyncio]>=5.0",
+
+    # ── Observability ────────────────────────────────────────────────────────
+    "langfuse>=2.0",
+    "prometheus-client>=0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",                      # async test client for FastAPI
+    "pytest-mock>=3.14",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent"]
