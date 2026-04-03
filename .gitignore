@@ -1,0 +1,71 @@
+# ── Secrets (NEVER commit these) ──────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# ── uv / virtualenvs ───────────────────────────────────────────────────────────
+.venv/
+venv/
+.uv/
+uv.lock        # commit this if you want reproducible installs (recommended)
+# ^ remove uv.lock from this ignore if you want to pin deps
+
+# ── Ruff / Mypy cache ──────────────────────────────────────────────────────────
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+
+# ── Pytest ─────────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ── Docker ─────────────────────────────────────────────────────────────────────
+# (don't ignore Dockerfiles — those are committed)
+
+# ── Kubernetes / Helm ──────────────────────────────────────────────────────────
+infra/helm/**/charts/
+*.tgz
+
+# ── Terraform ──────────────────────────────────────────────────────────────────
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.backup
+infra/terraform/*.tfvars      # may contain secrets
+infra/terraform/.terraform.lock.hcl
+
+# ── IDEs ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ── Logs ───────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Eval artifacts ─────────────────────────────────────────────────────────────
+evals/reports/*.json          # generated reports (except baseline — that's committed)
+!evals/reports/baseline.json  # baseline IS committed — it's the deploy gate
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+*.tmp
+*.bak

@@ -1,0 +1,28 @@
+[tool.uv.workspace]
+members = [
+    "agent",
+    "worker",
+    "ingestion",
+    "evals",
+    "shared",
+]
+
+# ── Linting & formatting ───────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+# ── Type checking ──────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+# ── Testing ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["agent/tests", "evals/tests"]
